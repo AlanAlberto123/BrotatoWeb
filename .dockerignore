@@ -1,0 +1,11 @@
+.git
+.github
+.vs
+**/bin
+**/obj
+**/node_modules
+**/.env*
+**/secrets.json
+**/appsettings.Local.json
+**/*.user
+wwwroot/catalogo-react
