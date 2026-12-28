@@ -2,6 +2,8 @@
 
 BrotatoWeb es un catálogo web de personajes del videojuego **Brotato**. Puedes buscar personajes por nombre y consultar sus requisitos de desbloqueo, ventajas, desventajas y armas iniciales. Las fichas distinguen las armas fijas de las que puedes elegir al empezar una partida.
 
+[Abrir BrotatoWeb en Render](https://brotato-web.onrender.com/)
+
 ## Tecnologías
 
 | Tecnología | Uso en el proyecto |
