@@ -1,0 +1,144 @@
+:root {
+    color-scheme: light;
+    color: #242a24;
+    background: #f6f4ea;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.55;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #31533c; }
+
+.contenedor {
+    width: min(1184px, calc(100% - 40px));
+    margin-inline: auto;
+}
+
+.barra {
+    background: #213e31;
+    border-bottom: 4px solid #c9a85e;
+    padding: 18px 0;
+}
+
+.marca {
+    color: #fffdf4;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    text-decoration: none;
+}
+
+.marca span { color: #f0cf81; }
+.encabezado { padding: 44px 0 22px; }
+
+h1, h2, p, dl, dd { margin: 0; }
+
+h1 {
+    color: #213e31;
+    font-size: clamp(2.8rem, 8vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -.065em;
+    line-height: 1;
+}
+
+.encabezado p {
+    color: #586052;
+    font-size: .95rem;
+    margin-top: 12px;
+}
+
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 328px), 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+.ficha, .estado {
+    background: #fffdf6;
+    border: 1px solid #dcd9c9;
+    border-radius: 18px;
+}
+
+.estado { padding: 22px; }
+
+.ficha-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 108px;
+    padding: 15px;
+    background: #e7eddf;
+    border-radius: 17px 17px 0 0;
+}
+
+.retrato {
+    flex-shrink: 0;
+    object-fit: contain;
+    padding: 3px;
+    border-radius: 13px;
+    background: #fffdf6;
+}
+
+.ficha h2 {
+    color: #213e31;
+    font-size: 1.4rem;
+    letter-spacing: -.04em;
+    line-height: 1.15;
+}
+
+.ficha-cabecera p {
+    color: #485347;
+    font-size: .87rem;
+    margin-top: 5px;
+}
+
+.atributos { padding: 16px; }
+.atributos > div + div { margin-top: 13px; }
+.atributos dt { color: #31533c; font-weight: 700; }
+.atributos dd, .sin-armas { font-size: .93rem; }
+
+.armas, .sin-armas {
+    border-top: 1px solid #e6e1d2;
+    padding: 12px 16px;
+}
+
+.armas summary { cursor: pointer; font-weight: 700; }
+
+.armas summary span {
+    margin-left: 5px;
+    color: #586052;
+    font-size: .85rem;
+    font-weight: 500;
+}
+
+.armas ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 0;
+    margin: 12px 0 4px;
+    list-style: none;
+}
+
+.armas li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 6px;
+    border-radius: 9px;
+    background: #f2efe4;
+    font-size: .82rem;
+    overflow-wrap: anywhere;
+}
+
+.armas img { flex-shrink: 0; object-fit: contain; }
+.armas small { display: block; color: #586052; }
+.pie { padding: 28px 0 40px; font-size: .88rem; }
+
+@media (max-width: 380px) {
+    .contenedor { width: calc(100% - 24px); }
+    .armas ul { grid-template-columns: 1fr; }
+}

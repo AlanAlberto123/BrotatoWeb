@@ -1,0 +1,88 @@
+@page "/catalogo-clasico"
+@model BrotatoWeb.Pages.IndexModel
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Personajes · BrotatoWeb</title>
+    <link rel="stylesheet" href="/css/catalogo.css" />
+</head>
+<body>
+    <header class="barra">
+        <div class="contenedor"><a class="marca" href="/">Brotato<span>Web</span></a></div>
+    </header>
+    <main class="contenedor">
+        <div class="encabezado">
+            <h1>Personajes</h1>
+            @if (Model.Mensaje is null)
+            {
+                <p>@Model.Personajes.Count @(Model.Personajes.Count == 1 ? "personaje" : "personajes")</p>
+            }
+        </div>
+        @if (Model.Mensaje is not null)
+        {
+            <p class="estado" role="status">@Model.Mensaje</p>
+        }
+        else if (Model.Personajes.Count == 0)
+        {
+            <p class="estado" role="status">La tabla de personajes está vacía. Importa el catálogo en Neon y vuelve a abrir la página.</p>
+        }
+        else
+        {
+            <div class="catalogo">
+                @foreach (var personaje in Model.Personajes)
+                {
+                    <article class="ficha">
+                        <header class="ficha-cabecera">
+                            @if (!string.IsNullOrWhiteSpace(personaje.ImagenUrl))
+                            {
+                                <img class="retrato" src="@personaje.ImagenUrl" alt="" width="78" height="78" loading="lazy" />
+                            }
+                            <div>
+                                <h2>@personaje.Nombre</h2>
+                                <p>@(personaje.Desbloqueo ?? "Desbloqueo sin registrar")</p>
+                            </div>
+                        </header>
+                        <dl class="atributos">
+                            <div>
+                                <dt>Ventajas</dt>
+                                <dd>@(personaje.Ventajas ?? "Sin datos")</dd>
+                            </div>
+                            <div>
+                                <dt>Desventajas</dt>
+                                <dd>@(personaje.Desventajas ?? "Sin datos")</dd>
+                            </div>
+                        </dl>
+                        @if (personaje.Armas.Count == 0)
+                        {
+                            <p class="sin-armas"><strong>Armas iniciales</strong> @(personaje.ArmasTexto ?? "Sin datos")</p>
+                        }
+                        else
+                        {
+                            <details class="armas">
+                                <summary>Armas iniciales <span>@personaje.Armas.Count</span></summary>
+                                <ul>
+                                    @foreach (var arma in personaje.Armas)
+                                    {
+                                        <li>
+                                            @if (!string.IsNullOrWhiteSpace(arma.ImagenUrl))
+                                            {
+                                                <img src="@arma.ImagenUrl" alt="" width="38" height="38" loading="lazy" />
+                                            }
+                                            <div>@arma.Nombre <small>@arma.Tipo</small></div>
+                                        </li>
+                                    }
+                                </ul>
+                            </details>
+                        }
+                    </article>
+                }
+            </div>
+        }
+    </main>
+    <footer class="contenedor pie">
+        <a href="https://brotato.wiki.spellsandguns.com/Characters">Wiki de Brotato</a>
+    </footer>
+</body>
+</html>
