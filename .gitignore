@@ -5,3 +5,6 @@ obj/
 .env
 appsettings.Local.json
 ClientApp/node_modules/
+secrets.json
+.github/modernize/.runtime/
+wwwroot/catalogo-react/
