@@ -129,28 +129,49 @@ h1 { color: var(--oro); font-size: 28px; line-height: 32px; }
 }
 .estado button { margin-top: 14px; }
 
-/* Cada posición ocupa una ficha y la separación hasta la siguiente. */
 .carrusel { position: relative; }
 .ventana {
-  --separacion: 20px;
-  --ficha: min(425px, calc((100% - 32px) / var(--visibles) - var(--separacion)));
   display: grid;
   grid-template-columns: 100%;
   justify-items: center;
+  container-type: inline-size;
   overflow: hidden;
-  padding: 12px 0 10px;
+  padding-block: 12px 10px;
   touch-action: pan-y pinch-zoom;
   user-select: none;
 }
 .diapositiva {
+  --paso: min(72%, 32cqi);
+  --escala: 1;
+  --giro: 0deg;
   grid-area: 1 / 1;
-  width: var(--ficha);
-  translate: calc((var(--posicion) - (var(--visibles) - 1) * .5) * (100% + var(--separacion))) 0;
-  transition: translate .38s cubic-bezier(.2,.75,.28,1), opacity .33s, scale .38s;
+  position: relative;
+  width: min(450px, 100% - 64px);
+  z-index: 2;
+  transform: translateX(calc(var(--paso) * var(--lugar) + var(--arrastre, 0px)))
+    perspective(1100px) rotateY(var(--giro)) scale(var(--escala));
+  transition: transform .46s cubic-bezier(.22,.7,.25,1), opacity .38s, filter .4s;
 }
-.lateral { scale: 1 .91; opacity: .56; }
+.contenido-ficha { height: 100%; }
+.diapositiva[data-distancia="1"] {
+  --escala: .84;
+  --giro: calc(var(--lugar) * 15deg);
+  z-index: 1;
+  filter: brightness(.64) saturate(.8);
+}
+.diapositiva[data-distancia="1"]:hover { filter: brightness(.82); }
+.diapositiva[data-distancia="2"] {
+  --escala: .68;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.seleccionar { position: absolute; inset: 0; border-radius: 12px; }
+.seleccionar:focus-visible { outline-offset: -4px; }
+.ventana[style*="--arrastre"] .diapositiva { transition-duration: 0s; }
 .flecha {
   position: absolute;
+  z-index: 3;
   top: 50%;
   translate: 0 -74%;
   width: 72px;
@@ -397,10 +418,9 @@ dialog::backdrop { background: #08080bd9; }
   .siguiente { left: 100%; }
   .flecha { scale: .8; }
   .flecha:hover { scale: .88; }
-  .ventana { --separacion: 13px; }
 }
 @media (max-width: 979px) {
-  :root { --ancho: min(600px, calc(100% - 150px)); }
+  .diapositiva { width: min(425px, 100% - 112px); }
   .controles, .filtros { justify-content: center; }
   .controles { width: 95%; }
   .portada { padding: 20px 12px 16px; }
@@ -417,7 +437,8 @@ dialog::backdrop { background: #08080bd9; }
   .controles .boton { font-size: 13px; padding-inline: 7px; }
   .controles { margin-bottom: 1px; gap: 6px; }
   :root { --ancho: 100%; }
-  .ventana { --ficha: min(425px, 100% - 36px); --separacion: 26px; }
+  .diapositiva { width: min(425px, 100% - 56px); }
+  .diapositiva:only-child { width: min(450px, 100% - 36px); }
   .flecha, .flecha:hover { scale: .47; top: 25%; }
   .anterior { left: -15px; right: auto; }
   .siguiente { right: -15px; left: auto; }
