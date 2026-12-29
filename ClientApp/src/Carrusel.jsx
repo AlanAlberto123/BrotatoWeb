@@ -53,8 +53,6 @@ export default function Carrusel({ personajes, abrir }) {
     }
   }
 
-  const puntos = Math.min(total, 6);
-  const primerPunto = Math.max(0, Math.min(actual - 2, total - puntos));
   // Las dos fichas exteriores entran en escena al avanzar, incluso al dar la vuelta.
   const lugares = navegable ? [-2, -1, 0, 1, 2] : [0];
 
@@ -85,15 +83,6 @@ export default function Carrusel({ personajes, abrir }) {
         <>
           <button className="flecha anterior" aria-label="Personaje anterior" onClick={() => mover(-1)} />
           <button className="flecha siguiente" aria-label="Personaje siguiente" onClick={() => mover(1)} />
-          <div className="puntos">
-            {Array.from({ length: puntos }, (_, i) => {
-              const destino = primerPunto + i;
-              return (
-                <button key={destino} aria-label={'Ir a ' + personajes[destino].nombre}
-                  aria-current={destino === actual} onClick={() => mover(destino - actual)} />
-              );
-            })}
-          </div>
         </>
       )}
       <p className="contador" role="status">

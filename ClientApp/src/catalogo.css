@@ -140,6 +140,16 @@ h1 { color: var(--oro); font-size: 28px; line-height: 32px; }
   touch-action: pan-y pinch-zoom;
   user-select: none;
 }
+.ventana:has(.seleccionar) {
+  --difuminado: clamp(22px, 50% - 225px, 12%);
+  mask-image: linear-gradient(to right,
+    transparent,
+    #0002 calc(var(--difuminado) * .25),
+    #000 var(--difuminado),
+    #000 calc(100% - var(--difuminado)),
+    #0002 calc(100% - var(--difuminado) * .25),
+    transparent);
+}
 .diapositiva {
   --paso: min(72%, 32cqi);
   --escala: 1;
@@ -196,17 +206,6 @@ h1 { color: var(--oro); font-size: 28px; line-height: 32px; }
 .siguiente { left: calc(100% + 16px); transform: scaleX(-1); }
 .flecha:hover { scale: 1.08; filter: brightness(1.1) drop-shadow(0 4px #060505); }
 .flecha:active { scale: .94; }
-.puntos { display: flex; justify-content: center; }
-.puntos button { display: grid; place-items: center; width: 16px; height: 22px; }
-.puntos button::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  border: 1px solid #a5a3aa;
-  box-shadow: 0 0 0 1px #0c0b10;
-}
-.puntos [aria-current=true]::before, .puntos button:hover::before { background: #eebd66; border-color: #ffe5aa; scale: 1.15; }
 .contador { text-align: center; font-size: 12px; color: #bdbac1; text-shadow: 0 1px 2px black; }
 .cuadricula {
   display: grid;
@@ -442,7 +441,6 @@ dialog::backdrop { background: #08080bd9; }
   .flecha, .flecha:hover { scale: .47; top: 25%; }
   .anterior { left: -15px; right: auto; }
   .siguiente { right: -15px; left: auto; }
-  .puntos button { width: 26px; height: 28px; }
   .detalle .atributos { grid-template-columns: 1fr; }
 }
 @media (max-width: 470px) {
