@@ -27,6 +27,22 @@ La interfaz de React consulta `GET /api/personajes`. El backend reúne los datos
 
 ## Ejecutar en local
 
+### Con Docker Compose en Windows
+
+Abre Docker Desktop con contenedores Linux. La primera vez, configura `DATABASE_URL` en los secretos de usuario de .NET como se indica abajo. Si ya configuraste Neon para este proyecto, Compose reutiliza esos secretos en modo de solo lectura.
+
+Desde la raíz del repositorio, inicia la API y el frontend en segundo plano con un solo comando.
+
+```powershell
+docker compose up -d --build
+```
+
+Abre [http://localhost:5173](http://localhost:5173). Vite redirige las peticiones a `/api` al contenedor de ASP.NET Core. Vite y `dotnet watch` detectan los cambios en el código al guardar. Repite el comando de arranque cuando cambien las dependencias.
+
+Usa `docker compose logs -f` para consultar los registros y `docker compose down` para detener los dos servicios.
+
+### Con .NET y Node.js instalados
+
 Necesitas el SDK de .NET 8, Node.js 20.19 o posterior dentro de la rama 20, o Node.js 22.12 o posterior, y una base de datos PostgreSQL en Neon con los datos del catálogo.
 
 1. Prepara la base de datos con las tablas `public.personajes`, `public.armas_iniciales` y `public.personajes_armas_iniciales`. Los scripts SQL de creación y carga no se incluyen en el repositorio. La consulta en [Catalogo.cs](Catalogo.cs) indica las columnas requeridas.

@@ -7,8 +7,9 @@ export default defineConfig(({ command }) => ({
     emptyOutDir: true,
   },
   server: {
+    watch: process.env.DOCKER_DEV ? { usePolling: true, interval: 300 } : undefined,
     proxy: {
-      '/api': 'http://localhost:5168',
+      '/api': process.env.API_URL || 'http://localhost:5168',
     },
   },
 }));

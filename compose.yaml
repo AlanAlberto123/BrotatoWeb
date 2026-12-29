@@ -1,0 +1,47 @@
+services:
+  api:
+    build:
+      context: .
+      target: api-dev
+    command: dotnet watch --non-interactive run --no-launch-profile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:5168
+      DOTNET_USE_POLLING_FILE_WATCHER: "1"
+      DOTNET_WATCH_SUPPRESS_LAUNCH_BROWSER: "1"
+      DATABASE_URL:
+    volumes:
+      - .:/src:ro
+      - ${APPDATA}/Microsoft/UserSecrets/BrotatoWeb-6affa005-aad9-41a1-bc02-04342e61c59c:/root/.microsoft/usersecrets/BrotatoWeb-6affa005-aad9-41a1-bc02-04342e61c59c:ro
+      - api-bin:/src/bin
+      - api-obj:/src/obj
+    tmpfs:
+      - /src/ClientApp/node_modules
+    healthcheck:
+      test: ["CMD", "bash", "-c", "echo > /dev/tcp/127.0.0.1/5168"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+      start_period: 30s
+
+  frontend:
+    build:
+      context: .
+      target: frontend-dev
+    command: npm run dev -- --host 0.0.0.0 --strictPort
+    environment:
+      API_URL: http://api:5168
+      DOCKER_DEV: "1"
+    volumes:
+      - ./ClientApp/src:/src/ClientApp/src:ro
+      - ./ClientApp/index.html:/src/ClientApp/index.html:ro
+      - ./ClientApp/vite.config.js:/src/ClientApp/vite.config.js:ro
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  api-bin:
+  api-obj:

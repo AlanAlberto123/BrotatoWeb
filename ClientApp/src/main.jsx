@@ -1,56 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { faDiscord, faSteam } from '@fortawesome/free-brands-svg-icons';
+import '@fontsource/lilita-one/latin-400.css';
+import '@fontsource/roboto-condensed/latin-400.css';
+import '@fontsource/roboto-condensed/latin-700.css';
+import { filtros, prepararCatalogo } from './catalogo';
+import Carrusel from './Carrusel';
+import { Ficha, Detalle } from './Ficha';
+import marca from './marca.png';
 import './catalogo.css';
 
-function ArmasIniciales({ armas, descripcion }) {
-  if (armas.length === 0) {
-    return <p className="sin-armas"><strong>Armas iniciales</strong> {descripcion || 'Sin datos'}</p>;
-  }
-
+function Red({ icono, titulo, url }) {
+  const [ancho, alto, , , ruta] = icono.icon;
   return (
-    <details className="armas">
-      <summary>
-        <span>Armas iniciales <span className="cantidad-armas">{armas.length}</span></span>
-        <span className="flecha" aria-hidden="true">↘</span>
-      </summary>
-      <ul>
-        {armas.map(arma => (
-          <li key={arma.nombre}>
-            {arma.imagenUrl && <img src={arma.imagenUrl} alt="" width="40" height="40" loading="lazy" />}
-            <div><strong>{arma.nombre}</strong><small>{arma.tipo}</small></div>
-          </li>
-        ))}
-      </ul>
-    </details>
-  );
-}
-
-function FichaPersonaje({ personaje }) {
-  return (
-    <article className="ficha">
-      <header className="ficha-cabecera">
-        {personaje.imagenUrl && (
-          <div className="marco-retrato">
-            <img src={personaje.imagenUrl} alt="" width="88" height="88" loading="lazy" />
-          </div>
-        )}
-        <div>
-          <h2>{personaje.nombre}</h2>
-          <p>{personaje.desbloqueo || 'Desbloqueo sin registrar'}</p>
-        </div>
-      </header>
-      <dl className="atributos">
-        <div className="ventajas">
-          <dt>Ventajas</dt>
-          <dd>{personaje.ventajas || 'Sin datos'}</dd>
-        </div>
-        <div className="desventajas">
-          <dt>Desventajas</dt>
-          <dd>{personaje.desventajas || 'Sin datos'}</dd>
-        </div>
-      </dl>
-      <ArmasIniciales armas={personaje.armas} descripcion={personaje.armasTexto} />
-    </article>
+    <a className="boton" aria-label={titulo} title={titulo} href={url} target="_blank" rel="noreferrer">
+      <svg aria-hidden="true" viewBox={'0 0 ' + ancho + ' ' + alto}><path fill="currentColor" d={ruta} /></svg>
+    </a>
   );
 }
 
@@ -58,82 +23,91 @@ function App() {
   const [personajes, setPersonajes] = useState(null);
   const [error, setError] = useState('');
   const [busqueda, setBusqueda] = useState('');
+  const [filtro, setFiltro] = useState('Todos');
+  const [cuadricula, setCuadricula] = useState(false);
+  const [detalle, setDetalle] = useState(null);
 
   useEffect(() => {
     const controlador = new AbortController();
-
     async function cargar() {
       try {
         const respuesta = await fetch('/api/personajes', { signal: controlador.signal });
         const datos = await respuesta.json();
-        if (!respuesta.ok) {
-          throw new Error(datos.detail ?? 'No se pudo cargar el catálogo.');
-        }
-        setPersonajes(datos);
+        if (!respuesta.ok) throw new Error(datos.detail ?? 'No se pudo cargar el catálogo.');
+        setPersonajes(prepararCatalogo(datos));
       } catch (fallo) {
-        if (!controlador.signal.aborted) {
-          setError(fallo.message);
-        }
+        if (!controlador.signal.aborted) setError(fallo.message);
       }
     }
-
     cargar();
     return () => controlador.abort();
   }, []);
 
+  function abrir(personaje, builds = false) {
+    setDetalle({ personaje, builds });
+  }
+
   const consulta = busqueda.trim().toLocaleLowerCase('es');
-  const filtrados = personajes?.filter(personaje =>
-    personaje.nombre.toLocaleLowerCase('es').includes(consulta));
-  const destacado = personajes?.find(personaje => personaje.nombre === 'Well Rounded');
+  const resultados = personajes?.filter(personaje =>
+    filtros[filtro](personaje) && personaje.nombre.toLocaleLowerCase('es').includes(consulta));
 
   return (
     <>
       <header className="barra">
-        <div className="contenedor barra-contenido">
-          <a className="marca" href="/">Brotato<span>Web</span></a>
-          <a className="enlace-wiki" href="https://brotato.wiki.spellsandguns.com/Characters">Wiki de Brotato ↗</a>
-        </div>
+        <a href="/" className="marca"><img src={marca} alt="BrotatoWeb" /></a>
+        <label className="buscar">
+          <input type="search" aria-label="Buscar personaje" placeholder="Buscar personaje..."
+            value={busqueda} onChange={evento => setBusqueda(evento.target.value)} />
+        </label>
+        <span className="boton" title="Español">ES</span>
+        <Red icono={faDiscord} titulo="Brotato en Discord" url="https://discord.com/game/brotato-1124351818437242910" />
+        <Red icono={faSteam} titulo="Brotato en Steam" url="https://store.steampowered.com/app/1942280/Brotato/" />
       </header>
-      <main className="contenedor">
-        <section className="portada" aria-labelledby="titulo">
-          <div>
-            <h1 id="titulo">Personajes</h1>
-            <p>Consulta cómo se desbloquean, qué habilidades tienen y con qué armas empiezan.</p>
-          </div>
-          {destacado?.imagenUrl && (
-            <div className="portada-retrato" aria-hidden="true">
-              <img src={destacado.imagenUrl} alt="" width="132" height="132" />
-            </div>
+      <main>
+        <div className="portada">
+          <h1>Ficha de personajes — {cuadricula ? 'Cuadrícula' : 'Carrusel interactivo'}</h1>
+          <p>Explora todas las estadísticas, ventajas, desventajas y armas iniciales de los personajes de Brotato</p>
+        </div>
+        {error ? <p className="estado" role="alert">{error}</p>
+          : !personajes ? <p className="estado" role="status">Cargando personajes…</p>
+          : !personajes.length ? <p className="estado" role="status">El catálogo está vacío.</p>
+          : (
+            <>
+              <div className="controles">
+                <div className="filtros" role="group" aria-label="Filtrar personajes">
+                  {Object.keys(filtros).map(nombre => (
+                    <button key={nombre} className="boton" aria-pressed={filtro === nombre}
+                      onClick={() => setFiltro(nombre)}>
+                      {nombre}{nombre === 'Todos' && ' (' + personajes.length + ')'}
+                    </button>
+                  ))}
+                </div>
+                <div className="vistas" role="group" aria-label="Vista">
+                  Vista:
+                  <button className="boton" aria-pressed={!cuadricula} onClick={() => setCuadricula(false)}>
+                    <i className="icono-carrusel" />Carrusel
+                  </button>
+                  <button className="boton" aria-pressed={cuadricula} onClick={() => setCuadricula(true)}>
+                    <i className="icono-cuadricula" />Cuadrícula
+                  </button>
+                </div>
+              </div>
+              {!resultados.length ? (
+                <div className="estado" role="status">
+                  <p>No hay personajes que coincidan con tu búsqueda y filtro.</p>
+                  <button className="boton" onClick={() => { setBusqueda(''); setFiltro('Todos'); }}>Ver todos</button>
+                </div>
+              ) : cuadricula ? (
+                <section className="cuadricula" aria-label="Cuadrícula de personajes">
+                  {resultados.map(personaje => <Ficha key={personaje.numero} personaje={personaje} abrir={abrir} />)}
+                </section>
+              ) : (
+                <Carrusel key={filtro + consulta} personajes={resultados} abrir={abrir} />
+              )}
+            </>
           )}
-        </section>
-        {error ? (
-          <p className="estado" role="alert">{error}</p>
-        ) : personajes === null ? (
-          <p className="estado" role="status">Cargando personajes…</p>
-        ) : personajes.length === 0 ? (
-          <p className="estado" role="status">La tabla de personajes está vacía. Importa el catálogo en Neon para mostrarlo aquí.</p>
-        ) : (
-          <section className="catalogo" aria-label="Catálogo de personajes">
-            <div className="controles">
-              <div className="buscador">
-                <label htmlFor="buscar">Buscar personaje</label>
-                <input id="buscar" type="search" value={busqueda}
-                  onChange={evento => setBusqueda(evento.target.value)} placeholder="Ej. Ranger" />
-              </div>
-              <p className="resultados" role="status">
-                {filtrados.length} {filtrados.length === 1 ? 'personaje' : 'personajes'}
-              </p>
-            </div>
-            {filtrados.length === 0 ? (
-              <p className="estado">No hay personajes que coincidan con «{busqueda.trim()}».</p>
-            ) : (
-              <div className="fichas">
-                {filtrados.map(personaje => <FichaPersonaje key={personaje.nombre} personaje={personaje} />)}
-              </div>
-            )}
-          </section>
-        )}
       </main>
+      {detalle && <Detalle {...detalle} cerrar={() => setDetalle(null)} />}
     </>
   );
 }
