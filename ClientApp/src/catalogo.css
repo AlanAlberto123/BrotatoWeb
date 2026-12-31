@@ -225,6 +225,7 @@ h1 { color: var(--oro); font-size: 28px; line-height: 32px; }
   box-shadow: inset 0 0 0 3px #45464a, inset 0 0 9px #0009, 0 5px 10px #0006;
 }
 .ficha {
+  --oro-ficha: #f6c866;
   display: flex;
   flex-direction: column;
   padding: 17px 14px 12px;
@@ -239,7 +240,7 @@ h1 { color: var(--oro); font-size: 28px; line-height: 32px; }
   width: 98px;
   text-align: center;
   line-height: 26px;
-  color: color-mix(in srgb, var(--acento) 16%, black);
+  color: #281e10;
   font-size: 14px;
   -webkit-text-stroke: 0;
   text-shadow: none;
@@ -255,7 +256,7 @@ h1 { color: var(--oro); font-size: 28px; line-height: 32px; }
 }
 .cinta::after {
   inset: 0;
-  background: linear-gradient(90deg, #0004 4%, transparent 9% 80%, #0003), var(--acento);
+  background: linear-gradient(90deg, #0004 4%, transparent 9% 80%, #0003), var(--oro-ficha);
   box-shadow: inset 0 3px #fff3, inset 0 -3px #0002;
 }
 .numero { position: absolute; top: 12px; right: 15px; color: #aaa9b0; font-size: 13px; }
@@ -268,9 +269,9 @@ h1 { color: var(--oro); font-size: 28px; line-height: 32px; }
   border-radius: 50%;
   border: 3px solid #0b0808;
   background:
-    radial-gradient(circle, color-mix(in srgb, var(--acento) 55%, #151214), #151215 61%, #0d0a09 62% 63%, transparent 64%),
-    linear-gradient(150deg, var(--acento) 35%, color-mix(in srgb, var(--acento) 52%, black) 60%, var(--acento));
-  box-shadow: 0 0 30px color-mix(in srgb, var(--acento) 46%, transparent), inset 0 2px #fff7;
+    radial-gradient(circle, color-mix(in srgb, var(--oro-ficha) 55%, #151214), #151215 61%, #0d0a09 62% 63%, transparent 64%),
+    linear-gradient(150deg, var(--oro-ficha) 35%, color-mix(in srgb, var(--oro-ficha) 52%, black) 60%, var(--oro-ficha));
+  box-shadow: 0 0 30px color-mix(in srgb, var(--oro-ficha) 46%, transparent), inset 0 2px #fff7;
 }
 .imagen { display: grid; place-items: center; font: 20px var(--titulo); }
 .imagen > * { grid-area: 1 / 1; }
@@ -278,9 +279,9 @@ h1 { color: var(--oro); font-size: 28px; line-height: 32px; }
 .retrato .imagen { width: 102px; height: 101px; font-size: 56px; }
 .retrato img { filter: drop-shadow(0 2px 1px #0009); }
 h2 { text-align: center; font-size: 32px; -webkit-text-stroke: 5px black; line-height: 36px; }
+.ficha h2, .detalle h2 { color: #f7f2e8; }
 .ficha h2 {
   position: relative;
-  color: var(--nombre);
   margin: -21px 0 4px;
   font-size: min(32px, 9cqi);
 }
@@ -396,7 +397,7 @@ dialog { width: min(580px, 94vw); max-height: 88dvh; color: inherit; padding: 0;
 dialog::backdrop { background: #08080bd9; }
 .detalle { padding: 22px; font-size: 15px; }
 .cerrar { position: absolute; right: 12px; top: 12px; font-size: 22px; }
-.detalle h2 { color: var(--oro); margin: 0 26px 16px; }
+.detalle h2 { margin: 0 26px 16px; }
 .detalle h3 { font-size: 17px; }
 .detalle h4 { font-size: 18px; color: var(--oro); margin: 12px 0 5px; }
 .detalle .atributos { margin: 14px 0; }

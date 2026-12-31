@@ -1,8 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { sugerencias } from './catalogo';
 
-const colores = ['#f6c866', '#ef705f', '#b69af5', '#80c591', '#73c3e8'];
-
 function Imagen({ item }) {
   const [fallo, setFallo] = useState(false);
   return (
@@ -55,10 +53,9 @@ export function Ficha({ personaje, abrir }) {
   const { nombre, numero, armas, disponible, desbloqueo } = personaje;
   const fija = armas.find(arma => arma.fija);
   const elegibles = armas.some(arma => arma.aElegir);
-  const acento = colores[(Number(numero) - 1) % colores.length];
 
   return (
-    <article className="ficha" style={{ '--acento': acento, '--nombre': numero === '01' ? 'white' : acento }}>
+    <article className="ficha">
       <span className="cinta">Ficha #{numero}</span>
       <span aria-hidden="true" className="numero">Ficha #{numero}</span>
       <div className="retrato"><Imagen item={personaje} /></div>
